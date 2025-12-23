@@ -1,0 +1,114 @@
+common:
+  msg_source: 1                                       #0: not use Lidar
+  use_mini3: false                                                  #1: packet message comes from online Lidar
+                                                        #2: packet message comes from ROS or ROS2
+                                                        #3: packet message comes from Pcap file
+  send_packet_ros: false                                #true: Send packets through ROS or ROS2(Used to record packet)
+  send_point_cloud_ros: true                            #true: Send point cloud through ROS or ROS2
+lidar:
+    - driver:
+        lidar_type: RSM1             #LiDAR type - RS16, RS32, RSBP, RSHELIOS, RSHELIOS_16P, RS128, RS80, RS48, RSP128, RSP80, RSP48, 
+                                     #             RSM1, RSM1_JUMBO, RSM2, RSE1
+        msop_port: 6700             #Msop port of lidar
+        difop_port: 7788             #Difop port of lidar
+        start_angle: 0               #Start angle of point cloud
+        end_angle: 360               #End angle of point cloud 
+        wait_for_difop: true
+        min_distance: 0.2            #Minimum distance of point cloud
+        max_distance: 200            #Maximum distance of point cloud
+        use_lidar_clock: false       #True--Use the lidar clock as the message timestamp
+        pcap_path : "/home/robosense/lidarall.pcapng"
+        pcap_rate : 1
+        pcap_repeat: false
+
+        x: 0.0   
+        y: 0.0
+        z: 0.0
+        roll: 0.0
+        pitch: 0.0
+        yaw: 0.0
+        
+      ros:
+        ros_frame_id: rslidar1                           #Frame id of packet message and point cloud message
+        ros_recv_packet_topic: /lidar1/rslidar_packets          #Topic used to receive lidar packets from ROS
+        ros_send_packet_topic: /lidar1/rslidar_packets          #Topic used to send lidar packets through ROS
+        ros_send_point_cloud_topic: /lidar1/rslidar_points      #Topic used to send point cloud through ROS
+        sendEvent: true
+    - driver:
+        lidar_type: RSM1             #LiDAR type - RS16, RS32, RSBP, RSHELIOS, RSHELIOS_16P, RS128, RS80, RS48, RSP128, RSP80, RSP48, 
+                                     #             RSM1, RSM1_JUMBO, RSM2, RSE1
+        msop_port: 3990              #Msop port of lidar
+        difop_port: 3991             #Difop port of lidar
+        start_angle: 0               #Start angle of point cloud
+        end_angle: 360               #End angle of point cloud 
+        wait_for_difop: true
+        min_distance: 0.2            #Minimum distance of point cloud
+        max_distance: 200            #Maximum distance of point cloud
+        use_lidar_clock: false       #True--Use the lidar clock as the message timestamp
+                                     #False-- Use the system clock as the timestamp
+        pcap_path : "/home/robosense/lidarall.pcapng"
+        pcap_rate : 1
+        pcap_repeat: false
+        x: 0.0   
+        y: 0.0
+        z: -0.1
+        roll: 0.0
+        pitch: 0.0
+        yaw: -3.1208
+        
+      ros:
+        ros_frame_id: rslidar2                           #Frame id of packet message and point cloud message
+        ros_recv_packet_topic: /lidar2/rslidar_packets          #Topic used to receive lidar packets from ROS
+        ros_send_packet_topic: /lidar2/rslidar_packets          #Topic used to send lidar packets through ROS
+        ros_send_point_cloud_topic: /lidar2/rslidar_points      #Topic used to send point cloud through ROS
+        sendEvent: true
+
+    - driver:
+        lidar_type: RSBP           
+        msop_port: 1990            
+        difop_port: 1991          
+        start_angle: 0              
+        end_angle: 360               
+        min_distance: 0.2            
+        max_distance: 200            
+        use_lidar_clock: false  
+        pcap_path : "/home/robosense/lidarall.pcapng"
+        pcap_rate : 1
+        pcap_repeat: false  
+        x: -0.06
+        y: -0.01
+        z: -0.03
+        roll: 0.0
+        pitch: -1.5708
+        yaw: -3.1416   
+
+      ros:
+        ros_frame_id: rslidar3           
+        ros_recv_packet_topic: /lidar3/rslidar_packets    
+        ros_send_packet_topic: /lidar3/rslidar_packets    
+        ros_send_point_cloud_topic: /lidar3/rslidar_points
+        sendEvent: true
+    - driver:
+        lidar_type: RSBP           
+        msop_port: 2990           
+        difop_port: 2991          
+        start_angle: 0              
+        end_angle: 360               
+        min_distance: 0.2            
+        max_distance: 200            
+        use_lidar_clock: false 
+        pcap_path : "/home/robosense/lidarall.pcapng"
+        pcap_rate : 1
+        pcap_repeat: false
+        x: 0.0
+        y: 0.3
+        z: 0.0
+        roll: 0.0
+        pitch: -1.5708
+        yaw: 0.0269    
+      ros:
+        ros_frame_id: rslidar4           
+        ros_recv_packet_topic: /lidar4/rslidar_packets    
+        ros_send_packet_topic: /lidar4/rslidar_packets    
+        ros_send_point_cloud_topic: /lidar4/rslidar_points       
+        sendEvent: true

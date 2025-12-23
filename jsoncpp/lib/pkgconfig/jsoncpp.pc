@@ -1,0 +1,11 @@
+prefix=/home/zxsm/linux_share/DevelopSpace/HuaweiDevelop/code/MDC300_Sample-1.0.105.2-main/TOOLCHAIN_Sample/viz_samples/jsoncpp/install/jsoncpp-mdc610-rl
+exec_prefix=/home/zxsm/linux_share/DevelopSpace/HuaweiDevelop/code/MDC300_Sample-1.0.105.2-main/TOOLCHAIN_Sample/viz_samples/jsoncpp/install/jsoncpp-mdc610-rl
+libdir=${exec_prefix}/lib
+includedir=${prefix}/include
+
+Name: jsoncpp
+Description: A C++ library for interacting with JSON
+Version: 1.9.5
+URL: https://github.com/open-source-parsers/jsoncpp
+Libs: -L${libdir} -ljsoncpp
+Cflags: -I${includedir}
